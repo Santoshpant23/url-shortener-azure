@@ -17,6 +17,7 @@ mongoose.connect(url);
 app.get("/:shortId", async (req: any, res: any) => {
   try {
     const url = req.params.shortId;
+    console.log(url);
     if (!url) {
       return res.json({
         success: false,
@@ -28,7 +29,7 @@ app.get("/:shortId", async (req: any, res: any) => {
     });
 
     if (!searchDb) {
-      res.redirect("/");
+     return res.redirect("/");
     }
 
     const fetchData = await URL.findOneAndUpdate(
@@ -53,5 +54,5 @@ app.get("/:shortId", async (req: any, res: any) => {
 app.use("/url", short);
 
 app.listen(PORT, () => {
-  console.log("Healthy");
+  console.log("Healthy " + PORT);
 });

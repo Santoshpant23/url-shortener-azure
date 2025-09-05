@@ -46,7 +46,7 @@ short.post("/", validateLinks, async (req: any, res: any) => {
       await newURL.save();
     }
 
-    const newUrl = "http://localhost:3003/" + getRandom;
+    const newUrl = "https://sturl.live/" + getRandom;
     console.log(url);
     return res.json({
       success: true,
